@@ -1,0 +1,142 @@
+@import './variables';
+@import './mixins';
+
+// Reset and base styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-primary;
+  color: $text-primary;
+  background-color: $bg-secondary;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: $spacing-md;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: $font-size-2xl;
+  
+  @include tablet {
+    font-size: $font-size-3xl;
+  }
+}
+
+h2 {
+  font-size: $font-size-xl;
+  
+  @include tablet {
+    font-size: $font-size-2xl;
+  }
+}
+
+h3 {
+  font-size: $font-size-lg;
+  
+  @include tablet {
+    font-size: $font-size-xl;
+  }
+}
+
+p {
+  margin-bottom: $spacing-md;
+}
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color $transition-base;
+  
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+button {
+  font-family: inherit;
+}
+
+// Utility classes
+.container {
+  @include container;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: $text-secondary;
+}
+
+.mt-1 { margin-top: $spacing-sm; }
+.mt-2 { margin-top: $spacing-md; }
+.mt-3 { margin-top: $spacing-lg; }
+
+.mb-1 { margin-bottom: $spacing-sm; }
+.mb-2 { margin-bottom: $spacing-md; }
+.mb-3 { margin-bottom: $spacing-lg; }
+
+.hidden {
+  display: none;
+}
+
+// Loading spinner
+.spinner {
+  @include flex-center;
+  padding: $spacing-xl;
+  
+  &__circle {
+    border: 3px solid $border-color;
+    border-top-color: $primary-color;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Error message
+.error-message {
+  background-color: lighten($danger-color, 40%);
+  color: $danger-color;
+  padding: $spacing-md;
+  border-radius: $border-radius;
+  border-left: 4px solid $danger-color;
+  margin-bottom: $spacing-md;
+}
+
+// Success message
+.success-message {
+  background-color: lighten($secondary-color, 50%);
+  color: $secondary-dark;
+  padding: $spacing-md;
+  border-radius: $border-radius;
+  border-left: 4px solid $secondary-color;
+  margin-bottom: $spacing-md;
+}

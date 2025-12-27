@@ -1,0 +1,250 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.assignment-attempt {
+  @include container;
+  padding-top: $spacing-lg;
+  padding-bottom: $spacing-2xl;
+  
+  &__header {
+    margin-bottom: $spacing-lg;
+  }
+  
+  &__back {
+    @include button-secondary;
+    margin-bottom: $spacing-md;
+    font-size: $font-size-sm;
+  }
+  
+  &__title-row {
+    @include flex-between;
+    margin-bottom: $spacing-sm;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+  
+  &__difficulty {
+    display: inline-block;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: 4px;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    
+    &--easy {
+      background-color: lighten($secondary-color, 45%);
+      color: $secondary-dark;
+    }
+    
+    &--medium {
+      background-color: lighten($warning-color, 40%);
+      color: darken($warning-color, 20%);
+    }
+    
+    &--hard {
+      background-color: lighten($danger-color, 40%);
+      color: $danger-color;
+    }
+  }
+  
+  &__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-lg;
+    
+    @include desktop {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  &__panel {
+    @include card;
+    min-height: 300px;
+  }
+  
+  &__panel-title {
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-md;
+    padding-bottom: $spacing-md;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  &__question {
+    line-height: 1.8;
+    color: $text-primary;
+  }
+  
+  &__editor {
+    margin-top: $spacing-lg;
+  }
+  
+  &__editor-header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__editor-actions {
+    display: flex;
+    gap: $spacing-sm;
+    flex-wrap: wrap;
+  }
+  
+  &__button {
+    @include button-primary;
+    @include touch-target;
+    
+    &--secondary {
+      @include button-secondary;
+    }
+    
+    &--hint {
+      background-color: $info-color;
+      
+      &:hover:not(:disabled) {
+        background-color: darken($info-color, 10%);
+      }
+    }
+  }
+  
+  &__editor-container {
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    overflow: hidden;
+    min-height: 200px;
+    
+    @include tablet {
+      min-height: 300px;
+    }
+  }
+  
+  &__hint {
+    margin-top: $spacing-md;
+    padding: $spacing-md;
+    background-color: lighten($info-color, 45%);
+    border-left: 4px solid $info-color;
+    border-radius: $border-radius;
+    
+    &-title {
+      font-weight: 600;
+      margin-bottom: $spacing-sm;
+      color: darken($info-color, 20%);
+    }
+    
+    &-text {
+      color: $text-primary;
+      line-height: 1.6;
+    }
+  }
+}
+
+.sample-data {
+  &__tables {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+  }
+  
+  &__table-name {
+    font-size: $font-size-base;
+    font-weight: 600;
+    margin-bottom: $spacing-sm;
+    color: $primary-color;
+  }
+  
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-sm;
+    background-color: $bg-primary;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    overflow: hidden;
+    
+    @include tablet {
+      font-size: $font-size-base;
+    }
+    
+    th, td {
+      padding: $spacing-sm;
+      text-align: left;
+      border-bottom: 1px solid $border-color;
+      
+      @include tablet {
+        padding: $spacing-sm $spacing-md;
+      }
+    }
+    
+    th {
+      background-color: $bg-secondary;
+      font-weight: 600;
+      color: $text-primary;
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+    
+    tbody tr:hover {
+      background-color: lighten($primary-color, 48%);
+    }
+  }
+  
+  &__empty {
+    text-align: center;
+    padding: $spacing-xl;
+    color: $text-secondary;
+  }
+}
+
+.results {
+  margin-top: $spacing-lg;
+  
+  &__table-container {
+    overflow-x: auto;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+  }
+  
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-sm;
+    
+    @include tablet {
+      font-size: $font-size-base;
+    }
+    
+    th, td {
+      padding: $spacing-sm;
+      text-align: left;
+      border-bottom: 1px solid $border-color;
+      
+      @include tablet {
+        padding: $spacing-sm $spacing-md;
+      }
+    }
+    
+    th {
+      background-color: $bg-secondary;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+  }
+  
+  &__info {
+    margin-top: $spacing-md;
+    font-size: $font-size-sm;
+    color: $text-secondary;
+  }
+  
+  &__empty {
+    text-align: center;
+    padding: $spacing-xl;
+    color: $text-secondary;
+  }
+}

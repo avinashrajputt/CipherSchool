@@ -1,0 +1,102 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.assignment-list {
+  @include container;
+  padding-top: $spacing-lg;
+  padding-bottom: $spacing-2xl;
+  
+  &__header {
+    margin-bottom: $spacing-xl;
+  }
+  
+  &__title {
+    margin-bottom: $spacing-sm;
+  }
+  
+  &__description {
+    color: $text-secondary;
+    font-size: $font-size-base;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+    
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $spacing-lg;
+    }
+    
+    @include desktop {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.assignment-card {
+  @include card;
+  cursor: pointer;
+  transition: all $transition-base;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+  
+  &__difficulty {
+    display: inline-block;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: 4px;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: $spacing-md;
+    
+    &--easy {
+      background-color: lighten($secondary-color, 45%);
+      color: $secondary-dark;
+    }
+    
+    &--medium {
+      background-color: lighten($warning-color, 40%);
+      color: darken($warning-color, 20%);
+    }
+    
+    &--hard {
+      background-color: lighten($danger-color, 40%);
+      color: $danger-color;
+    }
+  }
+  
+  &__title {
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-sm;
+    color: $text-primary;
+  }
+  
+  &__question {
+    color: $text-secondary;
+    font-size: $font-size-sm;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  &__footer {
+    @include flex-between;
+    margin-top: $spacing-md;
+    padding-top: $spacing-md;
+    border-top: 1px solid $border-color;
+  }
+  
+  &__button {
+    @include button-primary;
+    padding: $spacing-xs $spacing-md;
+    font-size: $font-size-sm;
+    @include touch-target;
+  }
+}
